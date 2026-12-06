@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14101f">
+<title>Awaaz - scan your voice</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<section id="home"><h1>Awaaz</h1><p class="sub">Sing or hum for 10 seconds. Get your vocal range, voice type and vibe.</p>
+<div id="count"></div><button id="rec">Start scan</button><p id="msg"></p></section>
+<section id="res" hidden><canvas id="card"></canvas>
+<p><b id="arche"></b><br><span id="line"></span></p>
+<p>Voice type: <b id="type"></b><br>Range: <b id="range"></b><br>Pitch accuracy: <b id="acc"></b></p>
+<button id="share">Share card</button><button id="again" class="ghost">Scan again</button></section>
+</main><script type="module" src="app.js"></script></body></html>
