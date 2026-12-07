@@ -3,7 +3,7 @@
 <title>Awaaz - scan your voice</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"></head>
 <body><main>
 <section id="home"><h1>Awaaz</h1><p class="sub">Sing or hum for 10 seconds. Get the range of your clip and your vibe.</p>
-<div id="count"></div><button id="rec">Start scan</button><p id="msg"></p></section>
+<div id="count"></div><canvas id="wave" width="320" height="90" hidden></canvas><button id="rec">Start scan</button><p id="msg"></p></section>
 <section id="res" hidden><canvas id="card"></canvas>
 <p><b id="arche"></b><br><span id="line"></span></p>
 <p>Range in this clip: <b id="range"></b><br>Note stability: <b id="acc"></b></p>
