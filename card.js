@@ -7,17 +7,17 @@ export function drawCard(canvas, r) {
   g.addColorStop(0, r.arche.colors[0]); g.addColorStop(1, r.arche.colors[1]);
   c.fillStyle = g; c.fillRect(0, 0, 1080, 1920);
   c.textAlign = 'center'; c.fillStyle = '#fff'; c.shadowColor = 'rgba(0,0,0,.25)'; c.shadowBlur = 12;
-  c.font = '600 48px system-ui, sans-serif'; c.fillText('MY VOICE', 540, 300);
+  c.font = '600 48px system-ui, sans-serif'; c.fillText('MY VOICE CLIP', 540, 300);
   c.font = '800 130px system-ui, sans-serif';
   wrap(c, r.arche.name, 540, 520, 940, 140);
   c.font = '400 52px system-ui, sans-serif'; wrap(c, r.arche.line, 540, 900, 880, 66);
   c.shadowBlur = 0; c.fillStyle = 'rgba(0,0,0,.28)'; round(c, 90, 1130, 900, 420, 40); c.fill();
-  c.fillStyle = '#fff'; c.font = '600 44px system-ui, sans-serif';
-  c.fillText('VOICE TYPE', 270, 1230); c.fillText('RANGE', 810, 1230);
+  c.fillStyle = '#fff'; c.font = '600 36px system-ui, sans-serif';
+  c.fillText('RANGE IN THIS CLIP', 270, 1230); c.fillText('NOTE STABILITY', 810, 1230);
   c.font = '800 84px system-ui, sans-serif';
-  c.fillText(r.type, 270, 1330); c.fillText(`${r.low}–${r.high}`, 810, 1330);
+  c.fillText(`${r.low}\u2013${r.high}`, 270, 1330); c.fillText(`${r.accuracy}%`, 810, 1330);
   c.font = '500 44px system-ui, sans-serif';
-  c.fillText(`${r.semis} semitones`, 810, 1400); c.fillText(`Pitch accuracy ${r.accuracy}%`, 540, 1490);
+  c.fillText(`${r.semis} semitones`, 270, 1400); c.fillText('vs nearest note', 810, 1400);
   c.font = '600 46px system-ui, sans-serif'; c.fillStyle = 'rgba(255,255,255,.9)';
   c.fillText(WATERMARK, 540, 1800);
 }
