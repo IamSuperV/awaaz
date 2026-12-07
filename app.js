@@ -7,7 +7,7 @@ const SECONDS = 10;
 let result = null;
 
 async function record() {
-  $('rec').disabled = true; $('msg').textContent = 'Sing or hum anything…';
+  $('rec').disabled = true; $('msg').textContent = 'Recording now. Sing or hum anything.';
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
   const ctx = new AudioContext();
   const src = ctx.createMediaStreamSource(stream);
@@ -15,7 +15,10 @@ async function record() {
   const chunks = [];
   proc.onaudioprocess = (e) => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
   src.connect(proc); proc.connect(ctx.destination);
+  const stop = startWave(ctx, src);
+  $('rec').textContent = 'Recording…';
   for (let s = SECONDS; s > 0; s--) { $('count').textContent = s; await new Promise(r => setTimeout(r, 1000)); }
+  stop(); $('rec').textContent = 'Start scan';
   stream.getTracks().forEach(t => t.stop()); proc.disconnect(); src.disconnect();
   const sr = ctx.sampleRate; await ctx.close();
   const samples = new Float32Array(chunks.reduce((n, c) => n + c.length, 0));
@@ -23,6 +26,27 @@ async function record() {
   $('count').textContent = ''; $('msg').textContent = 'Analysing…';
   await new Promise(r => setTimeout(r, 30));
   finish(analyzeTrack(samples, sr));
+}
+
+// Live mic-level bars so it is obvious audio is being captured.
+function startWave(ctx, src) {
+  const an = ctx.createAnalyser(); an.fftSize = 512; src.connect(an);
+  const cv = $('wave'); cv.hidden = false; const g = cv.getContext('2d');
+  const data = new Uint8Array(an.fftSize); let raf, hist = new Array(32).fill(0);
+  const draw = () => {
+    an.getByteTimeDomainData(data);
+    let peak = 0; for (const v of data) peak = Math.max(peak, Math.abs(v - 128) / 128);
+    hist.push(Math.min(1, peak * 1.6)); hist.shift();
+    g.clearRect(0, 0, cv.width, cv.height);
+    const w = cv.width / hist.length;
+    hist.forEach((v, i) => {
+      const h = Math.max(6, v * cv.height); g.fillStyle = '#ff6b6b';
+      g.beginPath(); g.roundRect(i * w + 2, (cv.height - h) / 2, w - 4, h, 4); g.fill();
+    });
+    raf = requestAnimationFrame(draw);
+  };
+  draw();
+  return () => { cancelAnimationFrame(raf); cv.hidden = true; };
 }
 
 function finish(track) {
