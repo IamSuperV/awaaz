@@ -33,7 +33,7 @@ function finish(track) {
   $('msg').textContent = '';
   $('home').hidden = true; $('res').hidden = false;
   $('arche').textContent = result.arche.name; $('line').textContent = result.arche.line;
-  $('type').textContent = result.type; $('range').textContent = `${result.low} – ${result.high} (${result.semis} semitones)`;
+  $('range').textContent = `${result.low} – ${result.high} (${result.semis} semitones)`;
   $('acc').textContent = result.accuracy + '%';
   drawCard($('card'), result);
 }
